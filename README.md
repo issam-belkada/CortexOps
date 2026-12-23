@@ -220,16 +220,6 @@ The history buffer and Isolation Forest state live in process memory and reset w
 - **Model warning appears:** Confirm `root_cause_model.pkl` exists and start Uvicorn from the `backend/` directory. A model serialized under incompatible Python/scikit-learn versions may also fail to load.
 - **Port already in use:** The Compose Grafana mapping and frontend both default to host port `3000`. Change the Grafana mapping in `docker-compose.yml` (for example to `3001:3000`) or run the frontend on another port.
 
-## Known limitations
-
-- Compose does not start PostgreSQL, the FastAPI backend, or Next.js; those require separate setup and startup steps.
-- The database URL is hard-coded, CORS allows all origins, and the current demo Grafana password is `admin`. This setup is not safe to expose publicly without configuration and security changes.
-- Several Compose images use the `latest` tag, and Python dependencies are not pinned or declared in a manifest.
-- The Node Exporter containers do not mount host `/proc`, `/sys`, or the host root filesystem. Their metrics therefore describe their container environment rather than providing full host-level telemetry; the server A/B log directory mounts are not consumed by Node Exporter.
-- Grafana has no datasource/dashboard provisioning, and Loki has no declared persistent data volume.
-- The UI contains links to `/history`, but the implemented history page is `/anomalies`; use the Anomalies navigation entry. The dashboard's historical list is still available on `/`.
-- The Isolation Forest state and sampled metric history are process-local; the root-cause classifier artifact is loaded from disk. This is a prototype rather than a durable model-training pipeline.
-
 ## Frontend checks
 
 From `frontend/`:
